@@ -42,7 +42,7 @@ function createApp() {
 </head>
 <body>
   <div class="box">
-    <h1>Node.js + MongoDB App</h1>
+    <h1>Node.js + MongoDB Devops Portal</h1>
     <p>MongoDB Status: <span class="status">${dbStatus}</span></p>
     <form onsubmit="addItem(event)">
       <input id="title" type="text" placeholder="Enter an item to save in MongoDB..." required />
