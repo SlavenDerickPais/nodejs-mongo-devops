@@ -1,0 +1,15 @@
+{
+  "name": "nodejs-mongo-app",
+  "version": "1.0.0",
+  "description": "Simple Node.js + MongoDB web application for Git, GitHub Actions, Docker Hub, and Docker Compose",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "build": "node --check app.js && node --check server.js && node -e \"require('./app'); console.log('Application build check passed')\"",
+    "test": "node --test tests/app.test.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "mongoose": "^8.9.5"
+  }
+}

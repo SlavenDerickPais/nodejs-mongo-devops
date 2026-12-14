@@ -1,0 +1,31 @@
+services:
+  app:
+    build: .
+    image: ${DOCKERHUB_USERNAME:-local}/nodejs-mongo-app:v1
+    container_name: nodejs-web-app
+    ports:
+      - "4000:4000"
+    environment:
+      PORT: "4000"
+      MONGO_URI: "mongodb://mongodb:27017/devopsdb"
+    depends_on:
+      - mongodb
+    networks:
+      - app-network
+    restart: unless-stopped
+
+  mongodb:
+    image: mongo:7
+    container_name: mongodb-db
+    volumes:
+      - mongo-data:/data/db
+    networks:
+      - app-network
+    restart: unless-stopped
+
+networks:
+  app-network:
+    driver: bridge
+
+volumes:
+  mongo-data:
