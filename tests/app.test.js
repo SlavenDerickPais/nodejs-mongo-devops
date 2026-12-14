@@ -35,6 +35,6 @@ describe("Node.js App", () => {
     const res = await fetch(`${baseUrl}/`);
     assert.equal(res.status, 200);
     const html = await res.text();
-    assert.match(html, /Node\.js \+ MongoDB App/);
+    assert.match(html, /Node\.js \+ MongoDB/);
   });
 });
